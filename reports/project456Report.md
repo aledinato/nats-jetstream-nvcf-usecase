@@ -1,0 +1,71 @@
+# Progetto 4 - Raft, Paxos and Zab
+- Progetto su leader election, confronto tra Raft, Paxos e Zab
+- Tabella changelog con versionamento del documento nel report
+- PoC realizzato sull'algoritmo Zab all'interno di ZooKeeper
+- **Struttura generale**
+  - Stato dell'arte: descrizione storica e generica
+  - Paxos, Zab and Raft: spiega attori, messaggi e proprietà algoritmi, utilizzando anche diagrammi di sequenza 
+  - Analisi del problema:
+    - analisi di come Zab funziona e implementazione in Java, l'implementazione più utilizzata è in ZooKeeper
+    - aspetti approfonditi: come implementare Zab, utilizzo ZooKeeper, come Zab è implementato in ZooKeeper 
+  - Descrizione del prodotto tecnico: 
+    - scelte tecniche
+    - design esperimenti: cosa succede quando nuovo peer si connette, come si comporta l'algoritmo con più peers connessi, cosa succede quando un leader crasha
+    - risultati ottenuti: ha semplicemente mostrato i log devi vari casi
+    - 
+  - Discussione prodotto
+  - Learning outcomes
+- Voto personale: 4/10
+
+# Progetto 5 - Raftian
+- Progetto sull'implementazione di Raft in un gioco strategico multiplayer
+- Molto estroversa come scrittura (alla Tullio, anzi sembra che stia parlando lui)
+- Dice che il consenso è "impossible to achieve consensus via deterministic algorithms" -> FLP impossibility theorem (da approfondire)
+- *Esperimenti* volti a valutare la correttezza dell'algoritmo e la "responsiveness" del gioco
+- Nota: definisce e/o spiega praticamente ogni parola che usa
+- Specifica hardware utilizzati per gli esperimenti
+- **Struttura generale**
+  - Introduzione: descrizione storica e dell'attualità, con successive definizione dei termini più rilevanti del paper
+  - Descrizione e giustificazione tecnologie scelte: Python, RPC, Pygame..., inoltre spiega perchè hanno scelto un'implementazione di Raft con *multithreading programming* al posto di *async programming*, paragone tra due librerie per GUI (Tkinter e Pygame) e spiegazione scelta
+  - Esperimenti:
+    - run di due giochi: uno con 100 puntini e uno con 1000 puntini per valutarne le differenze di performance
+  - Raft:
+    - funzionalità principali
+      - leader election
+      - log replication 
+      - cluster membership change
+      - log compaction
+    - funzionalità che ammettono di non aver implementato
+      - gracefully managing changes in the cluster’s members by leveraging a configuration attribut
+      - byzantine fault tolerant variant
+      - faults caused by bad actors
+    - implementazione di Raft spiegata in modo molto approfondito
+  - Valutazione dei risultati:
+    - self-assessment
+    - future works
+    - learning outcomes
+  
+# Progetto 6
+- Progetto su Raft applicato ad una rete di sensori sismici sulla superficie lunare
+- Implementato in Ada
+- Non hanno usato RPC, ma hanno usato semplicemente network packets
+- **Struttura generale**
+  - Definizione del problema
+  - Tecnologie scelte e giustificazione (principalmente di Ada)
+  - Design: definizione attori principali
+  - Eventi esterni al sistema:
+    - Crash simulator
+    - Quake simulation
+  - Raft
+    - core processes
+  - Valutazione degli esperimenti
+    - applicazione è parametrizzata, su parametri come: node failure, data logging, and timeouts
+    - esperimenti modificando i parametri
+    - esplicitano la presenza di un bug nell'applicazione
+  - Self-assessment
+    - motivazione del perchè non hanno usato RPC
+    - motivazione del perchè hanno escluso alcune funzionalità di Raft
+    - possibili sviluppi futuri
+    - migliore sviluppo delle simulazioni di terremoti
+    - learning outcomes
+
